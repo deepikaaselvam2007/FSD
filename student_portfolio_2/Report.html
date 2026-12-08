@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: #e9e2ff;
+            color: #493c65;
+        }
+
+        nav {
+            background: #899fba;
+            padding: 22px;
+            text-align: center;
+        }
+
+        nav h2 {
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .welcome h1 {
+            color: #72a99b;
+            margin-bottom: 30px;
+            font-size: 34px;
+        }
+
+        .details {
+            background: #9164d8;
+            color: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 18px;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        .details p {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .illustration {
+            margin: 55px auto 20px;
+            background: #c8f0f5;
+            width: 350px;
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .illustration .student {
+            font-size: 100px;
+        }
+
+        .illustration p {
+            font-size: 20px;
+            color: #64508b;
+            font-weight: bold;
+        }
+
+        .academic-link {
+            display: inline-block;
+            margin: 15px auto 45px;
+            color: #704080;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .academic-link:hover {
+            color: #9164d8;
+        }
+
+        footer {
+            background: #899fba;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .welcome h1 {
+                font-size: 26px;
+            }
+
+            .details p {
+                font-size: 15px;
+            }
+
+            .illustration {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>MY PORTFOLIO</h2>
+    </nav>
+
+    <section class="welcome">
+
+        <h1>Welcome to my Portfolio</h1>
+
+        <div class="details">
+            <p>Name: Deepikaa</p>
+            <p>Roll No: 12345</p>
+            <p>Class: II B.Sc CS & AI</p>
+            <p>College: SDNB VAISHNAV COLLEGE</p>
+        </div>
+
+        <div class="illustration">
+            <div class="student">👩🏻‍🎓📚</div>
+            <p>My Education</p>
+        </div>
+
+        <!-- Academic Details Hyperlink -->
+        <a href="#" class="academic-link"
+           onclick="openAcademicDetails(event)">
+            Academic details
+        </a>
+
+    </section>
+
+    <footer>
+        <p>Student Portfolio</p>
+    </footer>
+
+    <script>
+
+        // Student Marks Details
+
+        const subjects = [
+            { name: "Python", semester: "II", marks: 85 },
+            { name: "DBMS", semester: "II", marks: 90 },
+            { name: "Statistics", semester: "II", marks: 87 },
+            { name: "Network Security", semester: "II", marks: 80 }
+        ];
+
+        // Open Academic Details in a New Tab
+
+        function openAcademicDetails(event) {
+
+            event.preventDefault();
+
+            const newPage = window.open("", "_blank");
+
+            if (!newPage) {
+                alert("Please allow pop-ups in your browser.");
+                return;
+            }
+
+            let rows = "";
+
+            subjects.forEach((subject, index) => {
+
+                let percentage = subject.marks + "%";
+
+                rows += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${subject.name}</td>
+                        <td>${subject.semester}</td>
+                        <td>${subject.marks}</td>
+                        <td>${percentage}</td>
+                    </tr>
+                `;
+
+            });
+
+            const academicPage = `
+                <!DOCTYPE html>
+                <html lang="en">
+
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport"
+                          content="width=device-width, initial-scale=1.0">
+
+                    <title>Academic Details</title>
+
+                    <style>
+                        * {
+                            box-sizing: border-box;
+                        }
+
+                        body {
+                            font-family: Georgia, serif;
+                            background: #e9e2ff;
+                            color: #493c65;
+                            margin: 0;
+                            text-align: center;
+                        }
+
+                        nav {
+                            background: #899fba;
+                            padding: 22px;
+                            color: white;
+                        }
+
+                        h1 {
+                            color: #72a99b;
+                            margin: 45px 10px 30px;
+                        }
+
+                        table {
+                            margin: auto;
+                            border-collapse: collapse;
+                            width: 90%;
+                            max-width: 750px;
+                            background: #eee3ff;
+                        }
+
+                        th, td {
+                            border: 1px solid #aa83d5;
+                            padding: 14px;
+                            text-align: center;
+                        }
+
+                        th {
+                            background: #b99bdc;
+                            color: white;
+                        }
+
+                        tr:nth-child(even) {
+                            background: #e4d6f8;
+                        }
+
+                        footer {
+                            background: #899fba;
+                            color: white;
+                            padding: 18px;
+                            margin-top: 60px;
+                        }
+
+                        @media (max-width: 600px) {
+                            table {
+                                font-size: 12px;
+                            }
+
+                            th, td {
+                                padding: 8px 4px;
+                            }
+                        }
+                    </style>
+                </head>
+
+                <body>
+
+                    <nav>
+                        <h2>ACADEMIC DETAILS</h2>
+                    </nav>
+
+                    <h1>MARKS REPORT</h1>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Subject</th>
+                                <th>Semester</th>
+                                <th>Marks</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            ${rows}
+                        </tbody>
+                    </table>
+
+                    <footer>
+                        <p>Student Portfolio</p>
+                    </footer>
+
+                </body>
+                </html>
+            `;
+
+            newPage.document.write(academicPage);
+            newPage.document.close();
+
+        }
+
+    </script>
+
+</body>
+</html>
